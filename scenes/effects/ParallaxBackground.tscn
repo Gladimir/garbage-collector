@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxu6adma110g4"]
+
+[ext_resource type="Texture2D" uid="uid://dpdsq13ex2d7e" path="res://assets/sprites/фон космос.png" id="1_aybbg"]
+[ext_resource type="Script" uid="uid://ysvmfvwqoigi" path="res://scenes/effects/parallaxBackground.gd" id="1_yltrr"]
+[ext_resource type="Texture2D" uid="uid://dbnhbqh1wge3t" path="res://assets/sprites/дальние звезды.png" id="2_yltrr"]
+[ext_resource type="Texture2D" uid="uid://dtmk5sgi6h578" path="res://assets/sprites/средние звезды.png" id="3_nvl2t"]
+[ext_resource type="Texture2D" uid="uid://cm4yit6ivset8" path="res://assets/sprites/ближние звезды.png" id="4_2x4f1"]
+
+[node name="Parallax2D" type="Node2D"]
+script = ExtResource("1_yltrr")
+
+[node name="фон" type="Sprite2D" parent="."]
+position = Vector2(2, 0)
+texture = ExtResource("1_aybbg")
+
+[node name="дальние звезды" type="Parallax2D" parent="."]
+scroll_offset = Vector2(0, 52)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(60, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="дальние звезды"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("2_yltrr")
+
+[node name="средние звезды" type="Parallax2D" parent="."]
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(100, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="средние звезды"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("3_nvl2t")
+
+[node name="ближние звезды" type="Parallax2D" parent="."]
+scroll_offset = Vector2(9, -5)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(150, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ближние звезды"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("4_2x4f1")

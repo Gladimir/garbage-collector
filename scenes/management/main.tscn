@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddlh6yenlrap6"]
+
+[ext_resource type="Script" uid="uid://d4c4fjo7m2ei8" path="res://scenes/management/game_manager.gd" id="1_kyxu6"]
+[ext_resource type="PackedScene" uid="uid://b1ivwro4q474d" path="res://scenes/entities/player/Player.tscn" id="1_yydha"]
+[ext_resource type="PackedScene" uid="uid://dxu6adma110g4" path="res://scenes/effects/ParallaxBackground.tscn" id="2_4ln2c"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_kyxu6")
+
+[node name="Parallax2D" parent="." instance=ExtResource("2_4ln2c")]
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("1_yydha")]
+
+[node name="Camera2D2" type="Camera2D" parent="Player" groups=["камера"]]
+
+[node name="RespawnTimer" type="Timer" parent="."]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1ivwro4q474d"]
+
+[ext_resource type="Script" uid="uid://h1eu8pg76e66" path="res://scenes/entities/player/player.gd" id="1_afppm"]
+[ext_resource type="Texture2D" uid="uid://rq5yf6vqfyl" path="res://assets/sprites/5129812b26dadb8.png" id="2_n1xdv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30dhn"]
+size = Vector2(82.5, 52.75)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_afppm")
+
+[node name="GunPosition" type="Marker2D" parent="."]
+position = Vector2(44, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(1.0066667, 1.02)
+texture = ExtResource("2_n1xdv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.25, -1.625)
+shape = SubResource("RectangleShape2D_30dhn")
+
+[node name="ShootCooldown" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[connection signal="timeout" from="ShootCooldown" to="." method="_on_shoot_cooldown_timeout"]

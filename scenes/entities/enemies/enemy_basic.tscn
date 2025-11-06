@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnancr300aiyo"]
+
+[ext_resource type="Script" uid="uid://bpaewfkdltip4" path="res://scenes/entities/enemies/enemy_basic.gd" id="1_5yc48"]
+[ext_resource type="Texture2D" uid="uid://r11g02pcrkei" path="res://assets/sprites/enemy basic.png" id="2_2b2l1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2b2l1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8688f"]
+radius = 52.086468
+
+[node name="EnemyBasic" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_5yc48")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2b2l1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 4
+visibility_layer = 2
+position = Vector2(-3, 4)
+scale = Vector2(1.0285715, 1.0571429)
+texture = ExtResource("2_2b2l1")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-7, -6)
+shape = SubResource("CircleShape2D_8688f")

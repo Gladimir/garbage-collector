@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://g3s45px7qn8q"]
+
+[ext_resource type="Script" uid="uid://bwxm444bgxjrl" path="res://scenes/entities/bullets/player_bullet.gd" id="1_pb4gm"]
+[ext_resource type="Texture2D" uid="uid://dpdq7wb752p6d" path="res://assets/sprites/пуля.png" id="2_58l0i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hksp8"]
+size = Vector2(15, 15)
+
+[node name="player_bullet" type="Area2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_pb4gm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_58l0i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hksp8")
